@@ -917,6 +917,42 @@ export async function POST(req: Request) {
 
   return Response.json(resultadoGalaxia);
 }
+````javascript
+export default function Home() {
+  return (
+    <main data-theme="dark" style={{ padding: '40px 20px', maxWidth: '900px', margin: '0 auto', textAlign: 'center', backgroundColor: '#0a0a0a', minHeight: '100vh', color: '#ececf1' }}>
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '10px', fontWeight: '600' }}>
+        Martii ⭐ IA
+      </h1>
+      <p style={{ fontSize: '1.2rem', color: '#9b9ba7', marginBottom: '40px' }}>
+        Marketplace de Inteligência Artificial & Big Techs (Modo Dark / Escuro Ativo)
+      </p>
+
+      <div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+        <div data-theme="dark-card" style={{ padding: '20px', border: '1px solid #2f2f38', borderRadius: '12px', backgroundColor: '#21212b' }}>
+          <h3 style={{ color: '#ffffff' }}>Modelos Big Tech</h3>
+          <p style={{ color: '#9b9ba7', fontSize: '0.95rem' }}>
+            Acesso integrado às principais IAs do mercado em um só lugar.
+          </p>
+        </div>
+
+        <div data-theme="dark-card" style={{ padding: '20px', border: '1px solid #2f2f38', borderRadius: '12px', backgroundColor: '#21212b' }}>
+          <h3 style={{ color: '#ffffff' }}>Automação & Apps</h3>
+          <p style={{ color: '#9b9ba7', fontSize: '0.95rem' }}>
+            Ferramentas prontas para escalar negócios e produtividade.
+          </p>
+        </div>
+
+        <div data-theme="dark-card" style={{ padding: '20px', border: '1px solid #2f2f38', borderRadius: '12px', backgroundColor: '#21212b' }}>
+          <h3 style={{ color: '#ffffff' }}>API Unificada</h3>
+          <p style={{ color: '#9b9ba7', fontSize: '0.95rem' }}>
+            Conecte seu fluxo de trabalho com alta velocidade no Next.js 16.
+          </p>
+        </div>
+      </div>
+    </main>
+  );
+}
 ```
 
 
