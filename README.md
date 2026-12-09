@@ -953,6 +953,6 @@ export default function Home() {
     </main>
   );
 }
-``` npx @next/codemod@canary upgrade latest 
+``` ... npx @next/codemod@canary upgrade latest ...
 
 
