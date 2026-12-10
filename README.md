@@ -942,4 +942,4 @@ export async function POST(req: Request) {
 
   return Response.json(resultadoGalaxia);
 }
-```
+```... npx @next/codemod@canary upgrade latest ...
