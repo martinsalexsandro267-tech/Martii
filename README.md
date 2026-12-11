@@ -854,7 +854,7 @@ A **Teia de Aranha** é o agente autônomo de inteligência artificial do **Mart
 # 🕸️ Teia de Aranha (Edge Funnel Architecture)
 
 A **Teia de Aranha** é o agente autônomo do sistema **Martii**, projetado para processar, filtrar e otimizar o fluxo de dados das APIs de lojas Shopify diretamente nas bordas (*Edge Runtime*).
-`  ... npx @next/codemod@canary upgrade latest ...
+`  
 
 ``typescript
 import { google } from '@ai-sdk/google';
@@ -918,4 +918,4 @@ export async function POST(req: Request) {
 
   return Response.json(resultadoGalaxia);
 }
-```
+```  ... npx @next/codemod@canary upgrade latest ...
