@@ -854,31 +854,7 @@ A **Teia de Aranha** é o agente autônomo de inteligência artificial do **Mart
 # 🕸️ Teia de Aranha (Edge Funnel Architecture)
 
 A **Teia de Aranha** é o agente autônomo do sistema **Martii**, projetado para processar, filtrar e otimizar o fluxo de dados das APIs de lojas Shopify diretamente nas bordas (*Edge Runtime*).
-`
-``` ``typescript
-import { google } from '@ai-sdk/google';
-import { generateObject, tool } from 'ai';
-import { z } from 'zod';
-
-// Roda na borda (Edge) para não pesar o servidor nem o app
-export const runtime = 'edge';
-
-// Simulação do seu catálogo de APIs e pagamentos
-const APIS_DISPONIVEIS = Array.from({ length: 50 }, (_, i) => `api_marketplace_${i + 1}`);
-const METODOS_PAGAMENTO = [
-  'Pix', 'QR Code', 'Mercado Pago', 'PayPal', 'Google Pay', 
-  'Apple Pay', 'WeChat Pay', 'Alipay', 'Stripe Link', 'XPayments'
-];
-
-export async function POST(req: Request) {
-  const { cargaAtualServidor, nichoAlvo, nivelTrafego } = await req.json();
-
-  // 1. REGRA DE ECONOMIA DE TOKENS E BANDA LARGA
-  let limiteApis = 50;
-  if (cargaAtualServidor > 80 || nivelTrafego === 'PESADO') {
-    limiteApis = 5; 
-  } else if (cargaAtualServidor > 50 || nivelTrafego === 'MEDIO') {
-    limiteApis = 20;  ... npx @next/codemod@canary upgrade latest ...
+`  ... npx @next/codemod@canary upgrade latest ...
 
 ``typescript
 import { google } from '@ai-sdk/google';
@@ -942,4 +918,4 @@ export async function POST(req: Request) {
 
   return Response.json(resultadoGalaxia);
 }
-```... npx @next/codemod@canary upgrade latest ...
+```
