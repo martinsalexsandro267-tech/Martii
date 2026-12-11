@@ -441,7 +441,7 @@ Veja como fica a divisão exata dos papéis no seu código:
 ---
 
 ### 1. O Gemini 1.5 Flash (O Operacional Rápido) ⚡🏃‍♂️
-* **O que ele faz:** É o cérebro de entrada. Ele faz a triagem das conversas, atende o chat leve da Menina Gamer e comanda a varredura rápida da sua **Teia de Aranha 🕸️** nas 1000 lojas. 
+* **O que ele faz:** É o cérebro de entrada. Ele faz a triagem das conversas, atende o chat leve da Menina Gamer e comanda a varredura rápida da sua **Teia de Aranha 🕸️** nas 50,80 lojas. 
 * **Por que ele:** Porque ele é extremamente rápido e consome pouquíssimos recursos para tarefas do dia a dia.
 
 ### 2. O google('gemini-3.8-flash') (O Diretor de Estratégia) 🧠🎓
@@ -686,7 +686,7 @@ const shopifyScraperTool = tool({
 });
 
 export async function executarTeiaShopify(listaLojas) {
-  // 1. CÉREBRO 1: Filtra e organiza o lote de 50 a 100 lojas
+  // 1. CÉREBRO 1: Filtra e organiza o lote de 50 a 80 lojas
   const { object: loteOrganizado } = await generateObject({
     model: cerebro1_Orquestrador,
     providerOptions: { google: { thinkingConfig: { thinkingLevel: 'low' } } },
@@ -735,7 +735,7 @@ const shopifyScraperDinamico = tool({
   description: 'Extrai produtos ajustando o limite dinamicamente para economizar banda larga nas bordas',
   parameters: z.object({
     storeUrl: z.string().url(),
-    limiteDinamico: z.number().min(5).max(50), // Decisão autônoma: 10, 20, 40 ou 50
+    limiteDinamico: z.number().min(5).max(50), // Decisão autônoma: 10, 20, 40 ou 50,80
     termoBusca: z.string(),
   }),
   execute: async ({ storeUrl, limiteDinamico }) => {
@@ -753,7 +753,7 @@ export async function teiaAutonomaEdge(urlLoja, queryUsuario) {
     tools: { extrairDinamico: shopifyScraperDinamico },
     maxSteps: 2,
     system: `Você é um agente autônomo nas bordas (Edge). Analise o pedido do usuário ("${queryUsuario}"). 
-    Se o pedido for genérico ou puder sobrecarregar a rede, DECIDA por baixar o limite de produtos (use 10, 20 ou 40 em vez de 50). 
+    Se o pedido for genérico ou puder sobrecarregar a rede, DECIDA por baixar o limite de produtos (use 10, 20 ou 40 em vez de 50 80). 
     Poupe banda larga e traga apenas o essencial de forma inteligente.`,
     prompt: `Avalie e execute a extração para a loja ${urlLoja} com base no termo: "${queryUsuario}"`,
   });
@@ -838,7 +838,7 @@ A **Teia de Aranha** resolve esse problema assumindo o controle total do fluxo d
 
 1. **Análise de Demanda em Tempo Real:** Quando o usuário realiza uma busca por um termo específico (ex: *"tênis"*), o agente autônomo analisa o contexto da requisição na borda.
 2. **Escala Dinâmica de Lojas e Produtos (1 a 50):** A teia avalia o peso dos dados e decide autonomamente o limite exato de itens que devem ser buscados nas APIs públicas das lojas Shopify. 
-   * Em vez de puxar cegamente o bloco máximo de **50**, se o cenário exigir economia de banda ou se a busca for altamente específica, ela ajusta dinamicamente a requisição para puxar quantidades menores, passando por toda a faixa de **1, 2, 3, 4, 5... até 49 ou 50** conforme a necessidade exata.
+   * Em vez de puxar cegamente o bloco máximo de **50**, se o cenário exigir economia de banda ou se a busca for altamente específica, ela ajusta dinamicamente a requisição para puxar quantidades menores, passando por toda a faixa de **1, 2, 3, 4, 5... até 49 ou 50,80** conforme a necessidade exata.
 3. **Proteção contra Gargalos nas Bordas:** Com essa seleção inteligente de volume, nenhum byte de rede é desperdiçado, garantindo que o sistema suporte picos de acesso extremos sem estourar as cotas de banda larga ou travar a infraestrutura na Vercel.
 
 ---
