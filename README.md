@@ -206,7 +206,7 @@ export default function XPaymentsButton({ valorDaCompra, nomeDoProduto }) {
 
       if (dados.sucesso) {
         setStatus('aprovado');
-        alert(`SUCESSO! ${dados.mensagem} Os 5% do Martii ⭐ IA foram garantidos!`);
+        alert(`SUCESSO! ${dados.mensagem} Os 10%-14% do Martii ⭐ IA foram garantidos!`);
       } else {
         setStatus('erro');
         alert('Falha na comunicação de pagamento.');
